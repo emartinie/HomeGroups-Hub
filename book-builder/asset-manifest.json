@@ -1,0 +1,15 @@
+{
+  "schema": "book-builder.browser-assets/1",
+  "files": {
+    "index.html": "b10a95cefa1d175e0747a027edf20f92b98328b80bfe6e7696be9c93bd9c0837",
+    "browser.css": "eaee94de1b21a938cfca7de4cbce132670c7093c7f2a44c4ed0460415a336bf3",
+    "app.js": "e3e2a8d0a61e6b0a7d540d574b481021ebdb3b394712a50907aefb2da93a8147",
+    "model.js": "593115e383c7b86f1551ea5707686b98afdc1c5bcca43bd7fe6f2a686b7d2827",
+    "editor.js": "69b4e7f09c3c3d5fc8714a83b0d9ab21ca0ada01fd7c3e5e9789d21c23ad35dc",
+    "storage.js": "c7148e670f1a063ab2e664f895ac420c50758539e416d0d7ed455c6063cfede9",
+    "word.js": "b8412ccf098510059b2e4d28940033e461eafd57607bccabc633504c066a0113",
+    "zip.js": "6b9af9ea70a12ead792149920f08dbce43d6ff4073c4f50c9d3330a1dd78d5ab",
+    "theme.css": "b31401322f40f1da99d3247bb5b4f425de06786a24dfb8f7357e050246548e79",
+    "theme-manager.js": "fd8e6bb2783ec67614520b62a45beb578a073a8dd5d1f83b3fd00926c9f79d1a"
+  }
+}
