@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Horizon 2032 Research Invitations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#edf0ef; --surface:#fbfcfb; --surface-2:#e3e9e7;
+    --ink:#14212c; --ink-2:#46545e; --ink-3:#6b7a82;
+    --line:#c9d2cf; --accent:#17635f; --accent-ink:#0f4a47;
+    --ochre:#a8741f; --slate:#3d5a73;
+    --radius:14px;
+    --serif:"IBM Plex Serif", Georgia, serif;
+    --sans:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141b; --surface:#16202a; --surface-2:#1c2935;
+      --ink:#e8edee; --ink-2:#b3bfc4; --ink-3:#8a9aa1;
+      --line:#2c3b47; --accent:#4fb3ab; --accent-ink:#7fcac3;
+      --ochre:#d29a45; --slate:#8fb0c9;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  /* ---------- intro ---------- */
+  .intro{padding:44px 0 8px}
+  .series-mark{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  .series-mark .rule{flex:0 0 44px;height:1px;background:var(--ink-3);position:relative}
+  .series-mark .rule::after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ochre)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.01em;margin:20px 0 16px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--accent-ink)}
+  .lede{font-size:clamp(16.5px,2.4vw,19px);line-height:1.6;color:var(--ink-2);max-width:62ch;margin:0}
+  .lede strong{color:var(--ink);font-weight:600}
+
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:34px 0 10px}
+  .principles div{background:var(--surface);padding:18px 18px 16px}
+  .principles h3{font-size:14.5px;font-weight:600;margin:0 0 5px}
+  .principles p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+  @media (max-width:820px){ .principles{grid-template-columns:1fr 1fr} }
+  @media (max-width:460px){ .principles{grid-template-columns:1fr} }
+
+  /* ---------- section furniture ---------- */
+  section{padding:44px 0 6px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.6vw,32px);margin:0;letter-spacing:-.01em}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:14.5px;max-width:46ch}
+  .sec-num{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);letter-spacing:.1em}
+
+  .preview-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-8px 0 24px}
+  .preview-toggle span{font-size:13.5px;color:var(--ink-2);margin-right:2px}
+  .toggle-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-family:var(--sans);font-size:13.5px;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .toggle-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* ---------- concepts ---------- */
+  .concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+  @media (max-width:1020px){ .concepts{grid-template-columns:1fr;max-width:560px;margin:0 auto} }
+  .concepts.phone{grid-template-columns:1fr;max-width:400px;margin:0 auto}
+  .concept-head{margin-bottom:14px}
+  .concept-head .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+  .concept-head h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:5px 0 6px}
+  .concept-head p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+
+  /* ---------- the posters (4:5, feed-ready) ---------- */
+  .poster-wrap{container-type:inline-size}
+  .poster{
+    aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;
+    display:flex;flex-direction:column;
+    padding:5.8cqw 7.5cqw 5cqw;
+    box-shadow:0 18px 44px rgba(10,22,30,.20), 0 2px 8px rgba(10,22,30,.14);
+    font-family:var(--sans);
+  }
+  .poster .masthead{display:flex;justify-content:space-between;align-items:baseline;gap:4cqw;padding-bottom:2.6cqw;border-bottom:1px solid currentColor}
+  .poster .brand{font-weight:600;letter-spacing:.22em;font-size:3.5cqw;white-space:nowrap}
+  .poster .brand b{font-weight:600}
+  .poster .series{font-family:var(--mono);font-size:2.6cqw;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;opacity:.75;text-align:right}
+  .poster .id-row{display:flex;align-items:center;gap:3.5cqw;margin-top:3.5cqw}
+  .poster .qid{font-family:var(--mono);font-size:3.1cqw;letter-spacing:.1em;padding:1.2cqw 2.6cqw;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
+  .poster .theme{font-family:var(--mono);font-size:2.8cqw;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+  .poster .question{font-family:var(--serif);font-weight:600;font-size:6.4cqw;line-height:1.14;letter-spacing:-.005em;margin:3.8cqw 0 0}
+  .poster .listen{margin-top:3cqw}
+  .poster .motif{margin-top:auto;padding-top:2cqw}
+  .poster .motif svg{display:block;width:100%;height:3cqw}
+  .poster .listen h4{font-family:var(--mono);font-weight:500;font-size:2.7cqw;letter-spacing:.18em;text-transform:uppercase;margin:0 0 2cqw;opacity:.75}
+  .poster .listen ul{list-style:none;margin:0;padding:0}
+  .poster .listen li{font-size:3.6cqw;line-height:1.3;padding:1.15cqw 0 1.15cqw 6cqw;position:relative;border-top:1px solid}
+  .poster .listen li::before{content:"";position:absolute;left:0;top:50%;width:3.6cqw;height:1px;background:currentColor;opacity:.8}
+  .poster .invite{font-size:3.8cqw;line-height:1.4;margin:2.8cqw 0 0}
+  .poster .invite strong{font-weight:600}
+  .poster .foot{margin-top:2.8cqw;padding-top:2.2cqw;border-top:1px solid currentColor;display:flex;justify-content:space-between;align-items:baseline;gap:4cqw}
+  .poster .cta{font-size:3.4cqw;font-weight:600;line-height:1.35}
+  .poster .framework{font-family:var(--serif);font-style:italic;font-size:3.4cqw;line-height:1.4;text-align:right;opacity:.85;white-space:nowrap}
+  .horizon-motif{position:absolute;left:0;right:0;pointer-events:none}
+
+  /* Concept 1 — The Horizon (dark) */
+  .poster--horizon{background:#12222f;color:#eef2f1}
+  .poster--horizon .question{font-size:6cqw}
+  .poster--horizon .masthead{border-color:rgba(238,242,241,.28)}
+  .poster--horizon .qid{color:#e0aa54;border-color:rgba(224,170,84,.65)}
+  .poster--horizon .listen li{border-color:rgba(238,242,241,.18)}
+  .poster--horizon .foot{border-color:rgba(238,242,241,.28)}
+  .poster--horizon .cta{color:#e0aa54}
+
+  /* Concept 2 — The Ledger (light, ruled) */
+  .poster--ledger{background:#fbfcfb;color:#16242f;
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 11.9cqw, rgba(22,36,47,.055) 11.9cqw, rgba(22,36,47,.055) calc(11.9cqw + 1px))}
+  .poster--ledger .masthead{border-color:rgba(22,36,47,.3)}
+  .poster--ledger .qid{color:#17635f;border-color:rgba(23,99,95,.55)}
+  .poster--ledger .listen li{border-color:rgba(22,36,47,.16)}
+  .poster--ledger .listen li::before{background:#17635f;opacity:1}
+  .poster--ledger .foot{border-color:rgba(22,36,47,.3)}
+  .poster--ledger .cta{color:#17635f}
+
+  /* Concept 3 — The Margin (annotated rail) */
+  .poster--margin{background:#e9edec;color:#1a2733;padding-left:16cqw}
+  .poster--margin .rail{position:absolute;left:0;top:0;bottom:0;width:11cqw;background:#2e4a63;color:#dbe6ee;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6.5cqw 0 5.5cqw}
+  .poster--margin .rail .rail-id{writing-mode:vertical-rl;font-family:var(--mono);font-size:3.2cqw;letter-spacing:.3em}
+  .poster--margin .rail .rail-dot{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#e0aa54}
+  .poster--margin .rail .rail-year{writing-mode:vertical-rl;font-family:var(--mono);font-size:3.2cqw;letter-spacing:.3em;opacity:.8}
+  .poster--margin .masthead{border-color:rgba(26,39,51,.3)}
+  .poster--margin .qid{color:#2e4a63;border-color:rgba(46,74,99,.55)}
+  .poster--margin .question{font-size:5.8cqw}
+  .poster--margin .listen li{border-color:rgba(26,39,51,.16)}
+  .poster--margin .listen li::before{background:#a8741f;opacity:1}
+  .poster--margin .foot{border-color:rgba(26,39,51,.3)}
+  .poster--margin .cta{color:#2e4a63}
+  .poster--margin .framework{white-space:normal}
+
+  /* ---------- captions ---------- */
+  .caption{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .caption h4{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-family:var(--mono)}
+  .caption p{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2);white-space:pre-line}
+  .copy-btn{margin-top:14px;appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-size:13.5px;font-weight:600;padding:8px 18px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .copy-btn:hover{background:var(--ink);color:var(--bg)}
+  .copy-btn.copied{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---------- identity system ---------- */
+  .system-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}
+  @media (max-width:820px){ .system-grid{grid-template-columns:1fr} }
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:0 0 8px}
+  .panel > p{margin:0 0 14px;font-size:14.5px;color:var(--ink-2);line-height:1.6}
+  .anatomy{list-style:none;margin:0;padding:0;counter-reset:anat}
+  .anatomy li{counter-increment:anat;display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+  .anatomy li::before{content:counter(anat,decimal-leading-zero);font-family:var(--mono);font-size:12.5px;color:var(--accent-ink);padding-top:3px;flex:0 0 26px}
+  .anatomy strong{color:var(--ink);font-weight:600}
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 18px}
+  .swatch{border-radius:10px;padding:12px;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line)}
+  .swatch .name{font-size:12.5px;font-weight:600;line-height:1.3}
+  .swatch .hex{font-family:var(--mono);font-size:11.5px;opacity:.75}
+  .type-spec{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:14px}
+  .type-spec .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .type-spec .sample-serif{font-family:var(--serif);font-size:24px;font-weight:600}
+  .type-spec .sample-sans{font-size:17px;font-weight:500}
+  .type-spec .sample-mono{font-family:var(--mono);font-size:15px;letter-spacing:.08em}
+  .type-spec .role{font-size:12.5px;color:var(--ink-3);text-align:right}
+
+  /* ---------- guardrails ---------- */
+  .guard-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  @media (max-width:820px){ .guard-grid{grid-template-columns:1fr} }
+  .guard-list{list-style:none;margin:0;padding:0}
+  .guard-list li{padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+  .guard-list li:first-child{border-top:none;padding-top:2px}
+  .guard-list strong{color:var(--ink);font-weight:600}
+  .guard-list.do li::before{content:"✓";position:absolute;left:2px;top:9px;color:var(--accent-ink);font-weight:600}
+  .guard-list.do li:first-child::before{top:1px}
+  .guard-list.avoid li::before{content:"✕";position:absolute;left:2px;top:9px;color:var(--ochre);font-weight:600}
+  .guard-list.avoid li:first-child::before{top:1px}
+  .example{font-style:italic;color:var(--ink-3)}
+
+  /* ---------- closing ---------- */
+  .closing{margin:52px 0 64px;background:#12222f;color:#eef2f1;border-radius:var(--radius);padding:38px 34px;position:relative;overflow:hidden}
+  .closing .framework{font-family:var(--serif);font-size:clamp(24px,4.4vw,36px);font-weight:600;line-height:1.25;margin:0 0 14px;max-width:24ch}
+  .closing p{margin:0;color:#b9c6cb;font-size:15.5px;line-height:1.65;max-width:62ch}
+  .closing .tagline{margin-top:22px;padding-top:18px;border-top:1px solid rgba(238,242,241,.22);font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#e0aa54}
+  footer{padding:0 0 44px;color:var(--ink-3);font-size:13px;line-height:1.6}
+  footer p{margin:0;max-width:70ch}
+
+  @media print{
+    .preview-toggle,.copy-btn{display:none}
+    body{background:#fff}
+    .poster{box-shadow:none;border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ================= INTRO ================= -->
+  <header class="intro">
+    <div class="series-mark"><span class="rule" aria-hidden="true"></span><span>Horizon 2032 · Research Invitations</span></div>
+    <h1>Questions, not <em>conclusions.</em></h1>
+    <p class="lede">A visual series that introduces what Horizon 2032 is investigating — and invites the people living with these questions to contribute what they know. Each graphic carries <strong>one open research question</strong>, states plainly what kind of evidence would help, and leaves the answer to the conversation. Three initial concepts follow, built on one shared identity.</p>
+
+    <div class="principles">
+      <div><h3>One question per graphic</h3><p>A single, meaningful question a reader can hold in mind — and answer from experience.</p></div>
+      <div><h3>Neutral by construction</h3><p>Wording that does not imply a predetermined answer, in the question or around it.</p></div>
+      <div><h3>The full spectrum</h3><p>Successes, failures, opportunities, limitations and unintended consequences are all explicitly welcome.</p></div>
+      <div><h3>Readable at feed size</h3><p>Portrait 4:5 format for LinkedIn and Facebook, legible on a phone without zooming.</p></div>
+    </div>
+  </header>
+
+  <!-- ================= CONCEPTS ================= -->
+  <section aria-labelledby="concepts-h">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">01 — THE CONCEPTS</span>
+        <h2 id="concepts-h">Three initial invitations</h2>
+      </div>
+      <p>One identity, three executions — dark, light and annotated — so the series can vary without losing recognition. Each includes a ready-to-post caption.</p>
+    </div>
+
+    <div class="preview-toggle" role="group" aria-label="Preview size">
+      <span>Preview:</span>
+      <button class="toggle-btn" id="btn-full" aria-pressed="true">Full size</button>
+      <button class="toggle-btn" id="btn-phone" aria-pressed="false">Phone feed width</button>
+    </div>
+
+    <div class="concepts" id="concepts">
+
+      <!-- ===== Concept 1 ===== -->
+      <article>
+        <div class="concept-head">
+          <span class="tag">Concept A · The Horizon</span>
+          <h3>Dark field, single line</h3>
+          <p>The flagship treatment. A deep ink field and one thin horizon line — the series motif — with the question given the most room. Best for launching a new line of inquiry.</p>
+        </div>
+        <div class="poster-wrap">
+          <div class="poster poster--horizon" role="img" aria-label="Horizon 2032 research invitation RQ-01: When AI takes on part of the work, what happens to the knowledge people used to carry themselves?">
+            <div class="masthead">
+              <span class="brand">HORIZON <b>2032</b></span>
+              <span class="series">Research<br>Invitation</span>
+            </div>
+            <div class="id-row"><span class="qid">RQ–01</span><span class="theme">Knowledge &amp; Work</span></div>
+            <p class="question">When AI takes on part of the work, what happens to the knowledge people used to carry themselves?</p>
+            <div class="motif" aria-hidden="true"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><line x1="0" y1="16" x2="400" y2="16" stroke="rgba(224,170,84,.55)" stroke-width="1.5"/><circle cx="322" cy="16" r="5" fill="#e0aa54"/></svg></div>
+            <div class="listen">
+              <h4>We are listening for</h4>
+              <ul>
+                <li>Skills that deepened — or faded</li>
+                <li>Judgment that moved, and to whom</li>
+                <li>Training that had to change</li>
+              </ul>
+            </div>
+            <p class="invite">Do the work, manage it, or train others for it? <strong>What have you observed?</strong></p>
+            <div class="foot">
+              <span class="cta">Share your experience<br>in the comments</span>
+              <span class="framework">What can we do?<br>What should we do?</span>
+            </div>
+          </div>
+        </div>
+        <div class="caption">
+          <h4>Suggested caption · RQ–01</h4>
+          <p id="cap-1">Horizon 2032 is investigating an open question — RQ–01, Knowledge &amp; Work:
+
+When AI takes on part of the work, what happens to the knowledge people used to carry themselves?
+
+We are gathering evidence from across the spectrum of experience: skills that deepened or faded, judgment that moved from people to systems (or back), and training that had to change.
+
+If you do the work, manage it, or train others for it, we would value your observations — successes, failures and unintended consequences alike. Specifics help: the setting, what changed, and over what period.
+
+Please share only what you are free to share; no confidential or identifying details.
+
+What can we do? What should we do?</p>
+          <button class="copy-btn" data-copy="cap-1">Copy caption</button>
+        </div>
+      </article>
+
+      <!-- ===== Concept 2 ===== -->
+      <article>
+        <div class="concept-head">
+          <span class="tag">Concept B · The Ledger</span>
+          <h3>Light field, ruled lines</h3>
+          <p>A paper-white treatment with faint ledger ruling — quiet, documentary, suited to questions about cost, capacity and evidence that can be counted.</p>
+        </div>
+        <div class="poster-wrap">
+          <div class="poster poster--ledger" role="img" aria-label="Horizon 2032 research invitation RQ-02: What does AI cost a small organization once it becomes part of everyday work?">
+            <div class="masthead">
+              <span class="brand">HORIZON <b>2032</b></span>
+              <span class="series">Research<br>Invitation</span>
+            </div>
+            <div class="id-row"><span class="qid">RQ–02</span><span class="theme">Cost &amp; Capacity</span></div>
+            <p class="question">What does AI cost a small organization once it becomes part of everyday work?</p>
+            <div class="motif" aria-hidden="true"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><line x1="0" y1="16" x2="400" y2="16" stroke="rgba(23,99,95,.45)" stroke-width="1.5"/><circle cx="322" cy="16" r="5" fill="#17635f"/></svg></div>
+            <div class="listen">
+              <h4>We are listening for</h4>
+              <ul>
+                <li>Money spent — and money saved</li>
+                <li>Time gained — and time absorbed</li>
+                <li>Attention the new tools require</li>
+              </ul>
+            </div>
+            <p class="invite">Owners, operators, frontline staff — <strong>what does the full picture show?</strong></p>
+            <div class="foot">
+              <span class="cta">Share your experience<br>in the comments</span>
+              <span class="framework">What can we do?<br>What should we do?</span>
+            </div>
+          </div>
+        </div>
+        <div class="caption">
+          <h4>Suggested caption · RQ–02</h4>
+          <p id="cap-2">Horizon 2032 is investigating an open question — RQ–02, Cost &amp; Capacity:
+
+What does AI cost a small organization once it becomes part of everyday work?
+
+Headline prices are only part of the picture. We are interested in the full account: money spent and saved, time gained and absorbed, and the ongoing attention new tools require.
+
+If you own, operate, keep the books for, or work on the front line of a small organization, we would value your experience — whether the balance came out in your favour, against it, or somewhere in between. Ranges and timeframes are more useful than precise figures.
+
+Please share only what you are free to share; no confidential or identifying details.
+
+What can we do? What should we do?</p>
+          <button class="copy-btn" data-copy="cap-2">Copy caption</button>
+        </div>
+      </article>
+
+      <!-- ===== Concept 3 ===== -->
+      <article>
+        <div class="concept-head">
+          <span class="tag">Concept C · The Margin</span>
+          <h3>Annotated rail</h3>
+          <p>A side rail carries the identifier like a margin note in a research file. Suited to governance and accountability questions, and to numbered sequences within a theme.</p>
+        </div>
+        <div class="poster-wrap">
+          <div class="poster poster--margin" role="img" aria-label="Horizon 2032 research invitation RQ-03: When an AI-supported decision turns out to be wrong, who is accountable — and how was that decided beforehand?">
+            <div class="rail" aria-hidden="true">
+              <span class="rail-id">RQ–03</span>
+              <span class="rail-dot"></span>
+              <span class="rail-year">HORIZON 2032</span>
+            </div>
+            <div class="masthead">
+              <span class="brand">HORIZON <b>2032</b></span>
+              <span class="series">Research<br>Invitation</span>
+            </div>
+            <div class="id-row"><span class="qid">RQ–03</span><span class="theme">Accountability</span></div>
+            <p class="question">When an AI-supported decision turns out to be wrong, who is accountable — and how was that decided beforehand?</p>
+            <div class="motif" aria-hidden="true"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><line x1="0" y1="16" x2="400" y2="16" stroke="rgba(46,74,99,.45)" stroke-width="1.5"/><circle cx="322" cy="16" r="5" fill="#a8741f"/></svg></div>
+            <div class="listen">
+              <h4>We are listening for</h4>
+              <ul>
+                <li>Decisions that held — or didn’t</li>
+                <li>Oversight that worked</li>
+                <li>Gaps nobody owned</li>
+              </ul>
+            </div>
+            <p class="invite">Approve, audit, build, or live with these decisions? <strong>What have you seen?</strong></p>
+            <div class="foot">
+              <span class="cta">Share your experience<br>in the comments</span>
+              <span class="framework">What can we do?<br>What should we do?</span>
+            </div>
+          </div>
+        </div>
+        <div class="caption">
+          <h4>Suggested caption · RQ–03</h4>
+          <p id="cap-3">Horizon 2032 is investigating an open question — RQ–03, Accountability:
+
+When an AI-supported decision turns out to be wrong, who is accountable — and how was that decided beforehand?
+
+We are interested in how responsibility is assigned in practice: decisions that held up and those that did not, oversight that worked, and gaps that nobody owned.
+
+If you approve, audit, build, or live with the results of these decisions, we would value your observations. Examples where accountability was clear — and examples where it was not — are equally useful to the research.
+
+Please share only what you are free to share; no confidential or identifying details.
+
+What can we do? What should we do?</p>
+          <button class="copy-btn" data-copy="cap-3">Copy caption</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= IDENTITY SYSTEM ================= -->
+  <section aria-labelledby="system-h">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">02 — THE IDENTITY</span>
+        <h2 id="system-h">One system, held consistently</h2>
+      </div>
+      <p>Recognition comes from what never changes. Variation is confined to field colour and one structural device per concept.</p>
+    </div>
+
+    <div class="system-grid">
+      <div class="panel">
+        <h3>Anatomy of every invitation</h3>
+        <p>The same six elements, in the same order, on every graphic in the series:</p>
+        <ol class="anatomy">
+          <li><span><strong>Masthead.</strong> “HORIZON 2032” left, “Research Invitation” right — the series is identifiable before the question is read.</span></li>
+          <li><span><strong>Identifier.</strong> A pill carrying the research question number (RQ–01, RQ–02 …) beside its theme, so responses can be filed and cited.</span></li>
+          <li><span><strong>The question.</strong> Set largest, in serif, as the only headline. Nothing competes with it.</span></li>
+          <li><span><strong>“We are listening for.”</strong> Three short prompts naming the kinds of evidence sought — always spanning positive, negative and ambiguous outcomes.</span></li>
+          <li><span><strong>The invitation.</strong> One sentence naming whose experience is sought, ending in a direct, open prompt.</span></li>
+          <li><span><strong>Footer.</strong> The call to respond, paired with the Horizon 2032 framework: <em>What can we do? What should we do?</em></span></li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h3>Colour &amp; type</h3>
+        <p>Restrained, documentary colours. One accent per graphic; never more.</p>
+        <div class="swatches">
+          <div class="swatch" style="background:#12222f;color:#eef2f1"><span class="name">Horizon Ink</span><span class="hex">#12222F</span></div>
+          <div class="swatch" style="background:#fbfcfb;color:#16242f"><span class="name">Paper</span><span class="hex">#FBFCFB</span></div>
+          <div class="swatch" style="background:#e9edec;color:#1a2733"><span class="name">Margin Grey</span><span class="hex">#E9EDEC</span></div>
+          <div class="swatch" style="background:#17635f;color:#eaf4f2"><span class="name">Ledger Teal</span><span class="hex">#17635F</span></div>
+          <div class="swatch" style="background:#2e4a63;color:#dbe6ee"><span class="name">Rail Slate</span><span class="hex">#2E4A63</span></div>
+          <div class="swatch" style="background:#c08a2d;color:#fff8ec"><span class="name">Horizon Ochre</span><span class="hex">#C08A2D</span></div>
+        </div>
+        <div class="type-spec">
+          <div class="row"><span class="sample-serif">What should we do?</span><span class="role">IBM Plex Serif — the question</span></div>
+          <div class="row"><span class="sample-sans">Share your experience</span><span class="role">IBM Plex Sans — invitation &amp; body</span></div>
+          <div class="row"><span class="sample-mono">RQ–01 · KNOWLEDGE &amp; WORK</span><span class="role">IBM Plex Mono — identifiers &amp; labels</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUARDRAILS ================= -->
+  <section aria-labelledby="guard-h">
+    <div class="sec-head">
+      <div>
+        <span class="sec-num">03 — EDITORIAL GUARDRAILS</span>
+        <h2 id="guard-h">Neutrality, checked before posting</h2>
+      </div>
+      <p>The objective is not to tell people what to think. These checks keep each invitation an honest opening rather than a conclusion in disguise.</p>
+    </div>
+
+    <div class="guard-grid">
+      <div class="panel">
+        <h3>Every invitation does</h3>
+        <ul class="guard-list do">
+          <li><strong>Ask one question</strong> that a person with relevant experience can answer firsthand.</li>
+          <li><strong>Name the full spectrum</strong> — successes, failures, opportunities, limitations and unintended consequences.</li>
+          <li><strong>Say whose experience is sought</strong> and what kind of evidence helps: setting, timeframe, what changed.</li>
+          <li><strong>Carry its identifier</strong> (RQ number and theme) so contributions can be organised and referenced later.</li>
+          <li><strong>Protect contributors</strong> — captions ask people to share only what they are free to share, without confidential detail.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Every invitation avoids</h3>
+        <ul class="guard-list avoid">
+          <li><strong>Loaded premises.</strong> <span class="example">Not “Why is AI deskilling your workforce?” but “What happens to the knowledge people used to carry?”</span></li>
+          <li><strong>Statistics as bait.</strong> No percentages, rankings or claims in the graphic — evidence is what we are asking for, not what we are asserting.</li>
+          <li><strong>Promotional language.</strong> Nothing is being sold, launched or celebrated; there is no call to action beyond contributing.</li>
+          <li><strong>Decorative imagery.</strong> No stock robots, glowing brains or circuit motifs. The horizon line is the only image the series needs.</li>
+          <li><strong>Sensational framing.</strong> No urgency, no fear, no hype — the tone of a research institution opening its notebook.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <div class="closing">
+    <p class="framework">What can we do?<br>What should we do?</p>
+    <p>These three concepts — The Horizon, The Ledger and The Margin — are ready for review as the opening of the series. Any one could become the standard treatment, or all three could rotate by theme, held together by the shared masthead, identifier and footer. The next step is choosing the treatment and the first question to publish.</p>
+    <p class="tagline">Horizon 2032 — The future is coming. What it becomes is our responsibility.</p>
+  </div>
+
+  <footer>
+    <p>Concepts prepared for internal review. Nothing has been published. Poster format is portrait 4:5 (1080 × 1350 px at export), suitable for LinkedIn and Facebook feeds and readable at phone width — use the preview toggle above to check.</p>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var concepts = document.getElementById('concepts');
+    var btnFull = document.getElementById('btn-full');
+    var btnPhone = document.getElementById('btn-phone');
+    function setPreview(phone) {
+      concepts.classList.toggle('phone', phone);
+      btnFull.setAttribute('aria-pressed', String(!phone));
+      btnPhone.setAttribute('aria-pressed', String(phone));
+    }
+    btnFull.addEventListener('click', function () { setPreview(false); });
+    btnPhone.addEventListener('click', function () { setPreview(true); });
+
+    function fallbackCopy(text, done) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+      document.body.removeChild(ta);
+      done();
+    }
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) return;
+        var text = el.textContent.trim();
+        var done = function () {
+          var original = 'Copy caption';
+          btn.textContent = 'Copied';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.classList.remove('copied');
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
